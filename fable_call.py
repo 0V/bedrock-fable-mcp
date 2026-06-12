@@ -27,7 +27,7 @@ module — e.g. from the MCP server — never hard-exits the process; errors are
 raised and surfaced to the caller instead.
 
 WARNING: Fable 5 requires Bedrock data_retention_mode=provider_data_share, so
-prompts and outputs are retained 30 days and shared with Anthropic. Use
+prompts and outputs are retained up to 30 days and shared with Anthropic. Use
 public/synthetic data only — never confidential data.
 
 Usage:

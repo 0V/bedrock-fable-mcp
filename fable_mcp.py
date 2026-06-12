@@ -8,7 +8,7 @@ Config is via env vars (read by fable_call): FABLE_AWS_PROFILE / FABLE_AWS_REGIO
 / FABLE_MODEL_ID.
 
 WARNING: Fable 5 requires Bedrock data_retention_mode=provider_data_share, so
-prompts and outputs are retained 30 days and shared with Anthropic. Use
+prompts and outputs are retained up to 30 days and shared with Anthropic. Use
 public / synthetic data only — never confidential data.
 """
 import pathlib
@@ -33,7 +33,7 @@ def fable_generate(
 
     Use for reasoning-heavy work — code/design review, red-teaming, hard
     debugging, finding counter-evidence. DO NOT send confidential data: Fable 5
-    runs under provider_data_share, so inputs and outputs are retained 30 days
+    runs under provider_data_share, so inputs and outputs are retained up to 30 days
     and shared with Anthropic. Public / synthetic prompts only.
 
     Token saving: set cache=True to prompt-cache the system text when you make

@@ -6,7 +6,7 @@ Call **Claude Fable 5** on Amazon Bedrock from the command line or from any MCP 
 
 ## ⚠️ Data handling — read first
 
-Fable 5 requires the Bedrock data-retention mode `provider_data_share`; under that mode your prompts and model outputs (including the Opus 4.8 safety-fallback — when Fable's safety classifier declines a query it falls back to Opus 4.8, and that response is shared too) are retained for 30 days and shared with the model provider (Anthropic), rather than staying inside your AWS account as default-mode models do ([AWS Bedrock — Data retention](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html)).
+Fable 5 requires the Bedrock data-retention mode `provider_data_share`; under that mode your prompts and model outputs (including the Opus 4.8 safety-fallback — when Fable's safety classifier declines a query it falls back to Opus 4.8, and that response is shared too) are retained for up to 30 days and shared with the model provider (Anthropic), rather than staying inside your AWS account as default-mode models do ([AWS Bedrock — Data retention](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html)).
 
 **Use public / synthetic data only. Never send confidential data** (no PII, no proprietary source, no secrets, no raw logs, no account IDs/ARNs).
 

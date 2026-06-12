@@ -8,7 +8,7 @@ All factual claims below are from the AWS Bedrock user guide on data retention: 
 
 ## TL;DR
 
-Claude Fable 5 (and Mythos 5) on Bedrock require the account/project data retention mode `provider_data_share`. Under that mode, your prompts and model outputs are retained for 30 days and shared with the model provider (Anthropic) — they do not stay inside the AWS boundary. This is the opposite of the default Bedrock behavior that applies to ordinary models.
+Claude Fable 5 (and Mythos 5) on Bedrock require the account/project data retention mode `provider_data_share`. Under that mode, your prompts and model outputs are retained for up to 30 days and shared with the model provider (Anthropic) — they do not stay inside the AWS boundary. This is the opposite of the default Bedrock behavior that applies to ordinary models.
 
 → **Use public / synthetic data only. Never send confidential data.**
 
@@ -16,7 +16,7 @@ Claude Fable 5 (and Mythos 5) on Bedrock require the account/project data retent
 
 - The request (your prompt + system text) and the model output.
 - The Opus 4.8 **safety-fallback** response, when Fable's safety classifier declines a query, is part of the same Fable exchange — so it is shared too.
-- Retention period: **30 days**, then auto-deleted.
+- Retention period: **up to 30 days**, then auto-deleted.
 - Recipient: the model provider (Anthropic), per their requirements (provider-side abuse/misuse detection that needs cross-request visibility).
 
 ## Retention modes (Bedrock)

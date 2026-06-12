@@ -1,6 +1,6 @@
 ---
 name: fable
-description: Call Claude Fable 5 (a high-capability reasoning model) on Amazon Bedrock for a deeper second opinion — code/design review, red-teaming, hard debugging, narration/scenario direction. Use when you want reasoning beyond the default model. CRITICAL: Fable 5 requires Bedrock data_retention_mode=provider_data_share, so all prompts and outputs are retained 30 days and shared with Anthropic — public/synthetic data ONLY, never confidential data.
+description: Call Claude Fable 5 (a high-capability reasoning model) on Amazon Bedrock for a deeper second opinion — code/design review, red-teaming, hard debugging, narration/scenario direction. Use when you want reasoning beyond the default model. CRITICAL: Fable 5 requires Bedrock data_retention_mode=provider_data_share, so all prompts and outputs are retained up to 30 days and shared with Anthropic — public/synthetic data ONLY, never confidential data.
 tags: [skill, bedrock, fable, review, redteam, reasoning]
 ---
 
@@ -12,7 +12,7 @@ Configuration is via env vars (no identity hardcoded): `FABLE_AWS_PROFILE` (defa
 
 ## CRITICAL — data handling (read before every use)
 
-- **Public / synthetic data ONLY. Never send confidential data.** Fable 5 requires `provider_data_share`, so inputs and outputs (including the Opus 4.8 safety-fallback response) are **retained 30 days and shared with Anthropic**. It does NOT stay inside the AWS boundary. This differs from default-mode models (Opus 4.8), where Bedrock keeps data in AWS.
+- **Public / synthetic data ONLY. Never send confidential data.** Fable 5 requires `provider_data_share`, so inputs and outputs (including the Opus 4.8 safety-fallback response) are **retained up to 30 days and shared with Anthropic**. It does NOT stay inside the AWS boundary. This differs from default-mode models (Opus 4.8), where Bedrock keeps data in AWS.
 - The Opus 4.8 safety-fallback (when Fable's classifier declines a query) is part of the same Fable exchange, so that fallback response is shared too.
 - Source of truth: AWS userguide `data-retention.html` (https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html). Full enablement steps & caveats: `DATA_RETENTION.md`.
 - **Pre-send checklist (every item must be YES):** no PII, no customer identifiers, no NDA/proprietary source code, no secrets/tokens/credentials, no raw logs, no account IDs/ARNs. If unsure, do not send.

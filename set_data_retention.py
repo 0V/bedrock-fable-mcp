@@ -15,7 +15,7 @@ Usage:
   python3 set_data_retention.py set default --yes              # no prompt
 
 `set` changes an ACCOUNT-WIDE data-sharing setting. provider_data_share means
-prompts/outputs for models that require it (Fable/Mythos) are retained 30 days
+prompts/outputs for models that require it (Fable/Mythos) are retained up to 30 days
 and shared with Anthropic. Confirmation is required unless --yes is passed.
 Exit code is non-zero on any failure.
 """

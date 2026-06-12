@@ -6,7 +6,7 @@ Amazon Bedrock 上の **Claude Fable 5** を、コマンドラインや任意の
 
 ## ⚠️ データの扱い（最初に必読）
 
-Fable 5 は Bedrock のデータ保持モード `provider_data_share` が必須で、このモードでは入力・出力（Fable の安全分類器がクエリを拒否すると Opus 4.8 にフォールバックし、その応答も含まれます）が30日間保持され、モデルプロバイダ（Anthropic）に共有されます。default モードのモデルがデータを自アカウント内に保持するのとは異なり、AWS の境界内には留まりません（出典: [AWS Bedrock — Data retention](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html)）。
+Fable 5 は Bedrock のデータ保持モード `provider_data_share` が必須で、このモードでは入力・出力（Fable の安全分類器がクエリを拒否すると Opus 4.8 にフォールバックし、その応答も含まれます）が最大30日間保持され、モデルプロバイダ（Anthropic）に共有されます。default モードのモデルがデータを自アカウント内に保持するのとは異なり、AWS の境界内には留まりません（出典: [AWS Bedrock — Data retention](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html)）。
 
 **公開／合成データのみ使用。機密データは絶対に投入しない**（PII・専有ソースコード・シークレット・生ログ・アカウントID/ARN は不可）。
 
